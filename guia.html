@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Oficial de Usuario | ZettaApps</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; }
+    .bg-slate-950 { background-color: #020617 !important; }
+    .bg-slate-900 { background-color: #0f172a !important; }
+    .bg-emerald-600 { background-color: #059669 !important; }
+    .text-emerald-400 { color: #34d399 !important; }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <header class="bg-slate-950 text-white sticky top-0 z-40 no-print">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="bg-emerald-600 text-white font-black text-xs px-2.5 py-1 rounded-lg">Z</span>
+        <span class="font-black text-base">Manual Zetta<span class="text-emerald-400">Apps</span></span>
+      </div>
+      <button type="button" onclick="window.print()" class="bg-emerald-600 text-white font-extrabold text-xs px-4 py-2 rounded-xl shadow">🖨️ Guardar PDF</button>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto px-4 py-8 space-y-6">
+    <div class="bg-slate-900 text-white p-6 rounded-3xl">
+      <span class="text-xs font-extrabold uppercase text-emerald-400">Guía Oficial para Comercios Activos</span>
+      <h1 class="text-2xl font-black mt-1">Configura y Promueve tu Tienda en 10 Minutos</h1>
+      <p class="text-xs text-gray-300 mt-2">Sigue estos 6 pasos desde tu teléfono para dejar tu catálogo listo para vender.</p>
+    </div>
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 1</span>
+      <h2 class="text-lg font-black">Acceso al Panel Admin e Instalación en tu Teléfono</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li>Abre tu <b>Enlace Privado de Administración</b> (el que termina en <code>&amp;admin=1</code>).</li>
+        <li>Toca el botón superior <b>⚙ Admin</b> e ingresa tu <b>PIN de 4 dígitos</b>.</li>
+        <li><b>Tip App:</b> En Chrome toca los 3 puntos (⋮) → <i>"Agregar a la pantalla principal"</i> para tener el ícono directo en tu celular.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 2</span>
+      <h2 class="text-lg font-black">Logotipo, Color Corporativo y Tasas (BCV / COP)</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li>Dentro del Panel Admin, toca la pestaña <b>⚙ Configuración y Promo</b>.</li>
+        <li>Escribe el <b>Nombre de tu Negocio</b>, tu <b>WhatsApp de Pedidos</b> (<code>58414...</code>) y elige tu <b>Color Corporativo</b>.</li>
+        <li>Toca <b>Seleccionar archivo</b> en <i>Logotipo</i> para subir la imagen de tu marca desde tu galería.</li>
+        <li>Verifica la <b>Tasa BCV</b> y la <b>Tasa Pesos COP</b> y toca siempre <b>💾 Guardar Configuración en la Nube</b>.</li>
+      </ul>
+    </section>
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 3</span>
+      <h2 class="text-lg font-black">Agregar Productos (Escáner de Código de Barras o Manual)</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li>Ve a la pestaña <b>📦 Productos</b> y toca el botón verde <b>+ Nuevo Producto</b>.</li>
+        <li><b>Con Escáner:</b> Toca <b>📷 Escanear</b>, apunta la cámara al código de barras del empaque y se llenará solo al instante.</li>
+        <li><b>Manual:</b> Si no tiene código de barras, deja el código automático (<code>PROD-001</code>) y completa <b>Nombre</b>, <b>Categoría</b> y <b>Precio USD</b>.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 4</span>
+      <h2 class="text-lg font-black">Subir Fotos de Productos (Rápidas y Livianas)</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li>En el formulario del producto, baja hasta <b>Foto del Producto</b> y toca <b>Seleccionar archivo</b>.</li>
+        <li>Toma una foto o elígela de tu galería: <b>ZettaApps la optimiza y comprime automáticamente</b> para que cargue veloz con datos móviles.</li>
+        <li>Toca <b>Guardar Producto</b> para publicarlo en tu catálogo.</li>
+      </ul>
+    </section>
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 5</span>
+      <h2 class="text-lg font-black">Modificar Precios, Controlar Agotados y Eliminar</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li><b>Editar precio o foto:</b> Busca el artículo en <b>📦 Productos</b>, toca <b>Editar</b>, actualiza y guarda.</li>
+        <li><b>Agotado temporal:</b> Entra a <b>Editar</b> y cambia <i>Disponible</i> a <b>NO</b> para ocultarlo sin borrar su foto.</li>
+        <li><b>Eliminar definitivo:</b> Toca el botón rojo <b>Eliminar</b> junto al producto.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+      <span class="inline-block bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">PASO 6</span>
+      <h2 class="text-lg font-black">Promueve tu Negocio con tu Cartel QR Tamaño Carta</h2>
+      <ul class="text-xs text-gray-700 space-y-1.5 list-disc pl-5">
+        <li>Entra a <b>⚙ Configuración y Promo</b> y baja hasta <b>📲 Código QR y Enlace Público de tu Tienda</b>.</li>
+        <li>Toca <b>🖨️ Cartel QR Carta (PDF)</b> para generar tu afiche oficial con el nombre de tu negocio y su QR gigante.</li>
+        <li>Imprímelo y colócalo en la <b>caja registradora, mostrador o mesas</b>, y usa <b>💬 Compartir por WhatsApp</b> para enviarlo a tus clientes y estados.</li>
+      </ul>
+    </section>
+
+    <footer class="text-center text-xs text-gray-500 py-6">
+      <p class="font-bold text-gray-700">ZettaApps • Tecnología Comercial</p>
+    </footer>
+  </main>
+</body>
+</html>
