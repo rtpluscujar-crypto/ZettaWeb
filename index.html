@@ -235,12 +235,31 @@
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Plan Seleccionado</label>
-          <select id="reg-plan" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold bg-white">
+                    <select id="reg-plan" onchange="togglePagoBox(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-bold bg-white">
+
             <option value="Prueba 7 Dias|0">🎁 Prueba Gratis 7 Días ($0 USD)</option>
             <option value="Mensual (Activacion + 1er Mes)|25">📅 Plan Mensual ($25 1er mes, luego $15/mes)</option>
             <option value="Trimestral|40">🚀 Plan Trimestral ($40 USD - Activación Gratis)</option>
             <option value="Anual|140">👑 Plan Anual ($140 USD - Activación + 2 Meses Gratis)</option>
-          </select>
+                      </select>
+        </div>
+
+                  <div id="box-metodos-pago" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs space-y-2">
+          <div class="font-black text-amber-900">💳 Datos Oficiales para Activar tu Plan Pago:</div>
+          <div class="bg-white p-2.5 rounded-xl border border-amber-200 space-y-1.5 text-gray-800">
+            <div><b>🇻🇪 Pago Móvil Banco de Venezuela (0102):</b> <code>0426-4449937</code> • CI: <code>6.441.314</code> <span class="text-gray-500">(Tasa BCV)</span></div>
+            <div><b>🟡 Binance Pay ID:</b> <code>197102020</code> <span class="text-gray-500">(rtplus.cujar@gmail.com)</span></div>
+            <div>
+              <b>🪙 USDT (Red BEP20 - Sin comisión):</b>
+              <div class="flex items-center gap-1.5 mt-1">
+                <input readonly value="0x24ae4eb155cc37ba7f6519221f3f0ea2241742d6" class="w-full px-2 py-1 text-xs bg-gray-100 border border-gray-300 rounded font-mono" />
+                <button type="button" onclick="navigator.clipboard.writeText('0x24ae4eb155cc37ba7f6519221f3f0ea2241742d6');this.textContent='✓'" class="px-2.5 py-1 bg-slate-900 text-white font-bold rounded">Copiar</button>
+              </div>
+            </div>
+          </div>
+          <p class="text-amber-800">Realiza tu pago y envíanos el capture por WhatsApp al finalizar el registro.</p>
+        </div>
+
         </div>
         <button type="button" id="btn-crear-tienda" onclick="registerNewStore()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg">
           🚀 Generar Mi Tienda y QR Ahora
@@ -291,11 +310,19 @@
 
     document.getElementById("btn-demo-live").href = DEMO_STORE_URL;
 
-    function selectPlan(nombre, monto) {
+        function selectPlan(nombre, monto) {
       const sel = document.getElementById("reg-plan");
       sel.value = nombre + "|" + monto;
+      togglePagoBox(sel.value);
       document.getElementById("registro").scrollIntoView({ behavior: "smooth" });
     }
+
+    function togglePagoBox(val) {
+      const monto = parseFloat((val || "").split("|")[1]) || 0;
+      const box = document.getElementById("box-metodos-pago");
+      if (box) box.classList.toggle("hidden", monto <= 0);
+    }
+
 
     async function registerNewStore() {
       const negocio = document.getElementById("reg-negocio").value.trim();
