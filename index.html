@@ -344,20 +344,19 @@
       btn.textContent = "⏳ Creando tu tienda y QR en Google Drive...";
 
       try {
-        const res = await fetch(MASTER_SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "createClient",
-            Nombre_Negocio: negocio,
-            Dueno: dueno,
-            WhatsApp_Dueno: wa,
-            Sucursal_Ciudad: ciudad,
-            PIN_Admin: pin,
-            Plan: planNombre,
-            Monto_USD: planMonto,
-            Notas: "Auto-registro desde Web Promocional ZettaApps"
-          })
+                const params = new URLSearchParams({
+          action: "createClient",
+          Nombre_Negocio: negocio,
+          Dueno: duelo = dueno,
+          WhatsApp_Dueno: wa,
+          Sucursal_Ciudad: ciudad,
+          PIN_Admin: pin,
+          Plan: planNombre,
+          Monto_USD: planMonto,
+          Notas: "Auto-registro desde Web Promocional ZettaApps"
         });
+        const res = await fetch(MASTER_SCRIPT_URL + "?" + params.toString());
+
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "Error al crear la tienda");
 
