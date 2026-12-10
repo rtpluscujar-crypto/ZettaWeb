@@ -367,6 +367,7 @@
         });
         const res = await fetch(MASTER_SCRIPT_URL + "?" + params.toString());
         const data = await res.json();
+        if (!data.ok) { alert("Respuesta servidor: " + JSON.stringify(data)); btn.disabled = false; btn.textContent = "🚀 Generar Mi Tienda y QR Ahora"; return; }
 
                         const vals = Object.values(data.client || data).map(v => String(v || ""));
         const pubUrl = vals.find(v => v.startsWith("http") && v.indexOf("admin=1") === -1) || "";
