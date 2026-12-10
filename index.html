@@ -368,10 +368,10 @@
         const res = await fetch(MASTER_SCRIPT_URL + "?" + params.toString());
         const data = await res.json();
 
-                const c = data.client || data;
-        const sId = c.Sheet_ID || c.sheetId || "";
-        const pubUrl = c.URL_Publica || c.publicUrl || c.urlPublica || (sId ? (DEMO_STORE_URL + "?sheet=" + sId) : "");
-        const admUrl = c.URL_Admin || c.adminUrl || c.urlAdmin || (pubUrl ? (pubUrl + "&admin=1") : "");
+                        const vals = Object.values(data.client || data).map(v => String(v || ""));
+        const pubUrl = vals.find(v => v.startsWith("http") && v.indexOf("admin=1") === -1) || "";
+        const admUrl = vals.find(v => v.startsWith("http") && v.indexOf("admin=1") >= 0) || (pubUrl ? (pubUrl + "&admin=1") : "");
+
         document.getElementById("res-pub").value = pubUrl;
         document.getElementById("res-adm").value = admUrl;
         document.getElementById("res-open-adm").href = admUrl;
