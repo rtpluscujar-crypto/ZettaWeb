@@ -368,15 +368,20 @@
         const res = await fetch(MASTER_SCRIPT_URL + "?" + params.toString());
         const data = await res.json();
 
-        document.getElementById("res-pub").value = data.publicUrl;
-        document.getElementById("res-adm").value = data.adminUrl;
-        document.getElementById("res-open-adm").href = data.adminUrl;
-        document.getElementById("res-qr").src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(data.publicUrl);
+                const c = data.client || data;
+        const sId = c.Sheet_ID || c.sheetId || "";
+        const pubUrl = c.URL_Publica || c.publicUrl || c.urlPublica || (sId ? (DEMO_STORE_URL + "?sheet=" + sId) : "");
+        const admUrl = c.URL_Admin || c.adminUrl || c.urlAdmin || (pubUrl ? (pubUrl + "&admin=1") : "");
+        document.getElementById("res-pub").value = pubUrl;
+        document.getElementById("res-adm").value = admUrl;
+        document.getElementById("res-open-adm").href = admUrl;
+        document.getElementById("res-qr").src = "https://api.qrserver" + ".com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(pubUrl);
 
         document.getElementById("res-wa-soporte").onclick = function() {
-          const msg = "🚀 *¡Creé mi tienda en ZettaApps!*\n\n🏪 *Negocio:* " + negocio + "\n👤 *Dueño:* " + dueno + "\n📋 *Plan:* " + planNombre + " ($" + planMonto + " USD)\n\n🛍️ *Enlace Público:* " + data.publicUrl + "\n⚙️ *Enlace Admin:* " + data.adminUrl + "\n🔑 *PIN:* " + pin;
+          const msg = "🚀 *¡Creé mi tienda en ZettaApps!*\n\n🏪 *Negocio:* " + negocio + "\n👤 *Dueño:* " + dueno + "\n📋 *Plan:* " + planNombre + " ($" + planMonto + " USD)\n\n🛍️ *Enlace Público:* " + pubUrl + "\n⚙️ *Enlace Admin:* " + admUrl + "\n🔑 *PIN:* " + pin;
           window.open("https://wa.me" + SOPORTE_WA + "?text=" + encodeURIComponent(msg), "_blank");
         };
+
 
         document.getElementById("reg-form-box").classList.add("hidden");
         document.getElementById("reg-success-box").classList.remove("hidden");
