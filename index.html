@@ -97,13 +97,14 @@
     </div>
   </section>
 
-  <!-- VENTANA FLOTANTE (LIGHTBOX) -->
-  <div id="preview-lightbox" onclick="closePreviewModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="relative max-w-xs sm:max-w-sm w-full flex flex-col items-center">
-      <button type="button" onclick="closePreviewModal()" class="self-end mb-2 bg-white/15 hover:bg-white/30 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full">✕ Cerrar</button>
-      <img id="lightbox-img" src="" alt="Vista previa" class="w-full max-h-[78vh] object-contain rounded-3xl border-2 border-slate-700 shadow-2xl bg-slate-950" />
+    <!-- VENTANA FLOTANTE (LIGHTBOX) -->
+  <div id="preview-lightbox" onclick="closePreviewModal()" class="hidden fixed inset-0 z-[999] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative w-fit max-w-full flex flex-col items-center">
+      <button type="button" onclick="closePreviewModal()" class="self-end mb-2 bg-white/20 hover:bg-white/35 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow">✕ Cerrar</button>
+      <img id="lightbox-img" src="" alt="Vista previa" class="w-auto h-[76vh] max-w-[90vw] object-contain rounded-3xl border-2 border-slate-700 shadow-2xl" />
     </div>
   </div>
+
   <script>
     (function() {
       const items = [
