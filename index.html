@@ -98,7 +98,8 @@
   </section>
 
       <!-- VENTANA FLOTANTE (LIGHTBOX) -->
-  <div id="preview-lightbox" onclick="closePreviewModal()" style="z-index:9999" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 pt-16">
+    <div id="preview-lightbox" onclick="closePreviewModal()" style="z-index:9999;background:rgba(2,6,23,0.92)" class="hidden fixed inset-0 flex items-center justify-center p-4 pt-16">
+
     <div onclick="event.stopPropagation()" class="relative w-fit max-w-full flex flex-col items-center">
       <button type="button" onclick="closePreviewModal()" class="self-end mb-2 bg-white text-slate-900 hover:bg-emerald-400 font-extrabold text-xs px-4 py-1.5 rounded-full shadow-lg">✕ Cerrar</button>
       <img id="lightbox-img" src="" alt="Vista previa" class="w-auto h-[68vh] max-w-[90vw] object-contain rounded-3xl border-2 border-slate-700 shadow-2xl" />
